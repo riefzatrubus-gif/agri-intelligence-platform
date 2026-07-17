@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: aip-postgres
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: aip
+      POSTGRES_PASSWORD: aippassword
+      POSTGRES_DB: aip_db
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: aip-n8n
+
+    restart: unless-stopped
+
+    ports:
+      - "5678:5678"
+
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: aip_db
+      DB_POSTGRESDB_USER: aip
+      DB_POSTGRESDB_PASSWORD: aippassword
+
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:

@@ -1,0 +1,162 @@
+###############################################################################
+# Agricultural Intelligence Platform (AIP)
+# .gitignore
+#
+# Philosophy
+# ----------
+# - Ignore only local runtime artifacts, caches, temporary files, generated
+#   files, and local secrets.
+# - Never ignore application source code.
+# - Keep infrastructure-as-code under version control.
+# - Every rule must have a clear technical justification.
+###############################################################################
+
+
+###############################################################################
+# Operating System
+###############################################################################
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+.Spotlight-V100/
+.Trashes/
+._*
+
+# Linux / Unix editor backups
+.nfs*
+
+
+###############################################################################
+# Editors & IDEs
+###############################################################################
+
+# Visual Studio Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+.history/
+
+# JetBrains
+.idea/
+*.iml
+
+# Visual Studio
+.vs/
+
+# Vim
+*.swp
+*.swo
+
+# Emacs / generic editor backups
+*~
+\#*\#
+.#*
+
+
+###############################################################################
+# Python
+###############################################################################
+
+# Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Native extensions
+*.so
+*.pyd
+*.pyo
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+.cache/
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+nosetests.xml
+
+# Build artifacts
+build/
+dist/
+pip-wheel-metadata/
+.eggs/
+*.egg
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+
+###############################################################################
+# Docker
+###############################################################################
+
+docker-compose.override.yml
+
+# Exported local Docker images
+*.docker.tar
+
+
+###############################################################################
+# Environment Variables
+###############################################################################
+
+.env
+.env.*
+
+# Keep project template
+!.env.example
+
+.envrc
+.direnv/
+
+
+###############################################################################
+# Logs & Runtime
+###############################################################################
+
+*.log
+*.pid
+*.tmp
+*.temp
+*.bak
+*.orig
+
+
+###############################################################################
+# Frontend / Node.js
+###############################################################################
+
+node_modules/
+
+.npm/
+.pnpm-store/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
